@@ -47,11 +47,32 @@ composer require {{ your-name }}/{{ plugin-name }}
 
 ## Options
 
-*Document the options and APIs that this plugin offers*
+`prevLabel` and `nextLabel` accept a field or a string:
+
+- a field, such as `$page->title()`, is plain text: the snippet escapes it. Pass it as is, without `->html()` or `->escape()`. For a formatted field, pass its string: `$page->title()->kirbytextinline()->value()`.
+- a string is HTML: the snippet prints it unchanged. Escape the content you put in it, for example with `Html::span($page->title())` or `esc($page->title())`.
+
+```php
+snippet('siblings-pagination', [
+  'hasPrev' => $page->hasPrevListed(),
+  'prev' => $page->prevListed(),
+  'prevLabel' => $page->prevListed()?->title(),
+  'hasNext' => $page->hasNextListed(),
+  'next' => $page->nextListed(),
+  'nextLabel' => Html::span('Next: ') . Html::span($page->nextListed()?->title()),
+]);
+```
+
+On the first and last pages, an empty `div.siblings-pagination__item` takes the place of the missing link.
 
 ## Development
 
-*Add instructions on how to help working on the plugin (e.g. npm setup, Composer dev dependencies, etc.)*
+```
+composer install
+composer test
+```
+
+To run the tests with Kirby 5, first run `composer update --with 'getkirby/cms:^5.0'`.
 
 ## License
 
